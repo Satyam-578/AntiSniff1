@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AntiSniff | Security Alerts</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="shield-check"></i>
+            </div>
+            <div>
+                <h2>AntiSniff</h2>
+                <span>Network Protection</span>
+            </div>
+        </div>
+
+        <div class="nav-section">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/alerts" class="nav-link active">
+                <i data-lucide="bell"></i>
+                <span>Security Alerts</span>
+            </a>
+
+            <a href="/settings" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>AntiSniff Security System</span>
+            <small>Windows 11 Protection</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Security Alerts</h1>
+                <p>Monitor and manage detected security events.</p>
+            </div>
+
+            <button class="refresh-button" id="refreshAlerts">
+                <i data-lucide="refresh-cw"></i>
+                Refresh
+            </button>
+        </header>
+
+        <section class="overview-grid">
+
+            <div class="overview-card">
+                <div class="card-icon blue">
+                    <i data-lucide="bell"></i>
+                </div>
+                <div>
+                    <p>Total Alerts Loaded</p>
+                    <h2 id="totalAlerts">0</h2>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon red">
+                    <i data-lucide="alert-triangle"></i>
+                </div>
+                <div>
+                    <p>High Severity</p>
+                    <h2 id="highAlerts">0</h2>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon orange">
+                    <i data-lucide="alert-circle"></i>
+                </div>
+                <div>
+                    <p>Medium Severity</p>
+                    <h2 id="mediumAlerts">0</h2>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon green">
+                    <i data-lucide="info"></i>
+                </div>
+                <div>
+                    <p>Low Severity</p>
+                    <h2 id="lowAlerts">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Detected Security Events</h2>
+                    <p>Review detected threats and update their status.</p>
+                </div>
+            </div>
+
+            <div class="alert-filters">
+
+                <input
+                    type="text"
+                    id="searchAlerts"
+                    placeholder="Search alerts..."
+                >
+
+                <select id="severityFilter">
+                    <option value="ALL">All Severities</option>
+                    <option value="HIGH">High</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="LOW">Low</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="ALL">All Statuses</option>
+                    <option value="OPEN">Open</option>
+                    <option value="RESOLVED">Resolved</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Severity</th>
+                            <th>Event Type</th>
+                            <th>Description</th>
+                            <th>Source IP</th>
+                            <th>Destination IP</th>
+                            <th>Timestamp</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="alertsTableBody">
+                        <tr>
+                            <td colspan="9">Loading security alerts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="alertMessage" class="alert-message"></div>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="/static/js/alerts.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

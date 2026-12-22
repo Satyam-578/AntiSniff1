@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AntiSniff | Security Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="shield-check"></i>
+            </div>
+            <div>
+                <h2>AntiSniff</h2>
+                <span>Network Protection</span>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <p class="nav-heading">MENU</p>
+
+            <a href="/" class="nav-link active">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/alerts" class="nav-link">
+                <i data-lucide="bell"></i>
+                <span>Security Alerts</span>
+            </a>
+
+            <a href="/settings" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <div class="system-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <h4>AntiSniff Protection</h4>
+                <p>Monitoring your system for network security risks.</p>
+            </div>
+
+            <div class="version">
+                AntiSniff v1.0.0
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1>Security Dashboard</h1>
+                <p>Monitor your network security and active protections.</p>
+            </div>
+
+            <div class="header-right">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span>System Dashboard</span>
+                </div>
+
+                <button id="refreshDashboard" class="refresh-btn">
+                    <i data-lucide="refresh-cw"></i>
+                    Refresh
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- SECURITY OVERVIEW -->
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Security Overview</h2>
+                    <p>Current security condition of your device.</p>
+                </div>
+            </div>
+
+            <div class="overview-grid">
+
+                <div class="overview-card">
+                    <div class="card-top">
+                        <span>Overall Security</span>
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <h2 id="securityStatus">Loading...</h2>
+                    <p id="securityDescription">Checking security condition</p>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-top">
+                        <span>Open Alerts</span>
+                        <i data-lucide="alert-triangle"></i>
+                    </div>
+                    <h2 id="openAlerts">--</h2>
+                    <p>Unresolved security events</p>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-top">
+                        <span>Active Protections</span>
+                        <i data-lucide="lock"></i>
+                    </div>
+                    <h2 id="activeProtections">-- / 2</h2>
+                    <p>Verified firewall protections</p>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-top">
+                        <span>Monitoring Status</span>
+                        <i data-lucide="activity"></i>
+                    </div>
+                    <h2 id="monitoringStatus">Loading...</h2>
+                    <p>Network monitoring services</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROTECTION STATUS -->
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Active Network Protections</h2>
+                    <p>Verified Windows Firewall protection rules.</p>
+                </div>
+
+                <span class="section-tag">FIREWALL</span>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Protection</th>
+                            <th>Protocol</th>
+                            <th>Port</th>
+                            <th>Direction</th>
+                            <th>Action</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>
+                                <div class="table-name">
+                                    <i data-lucide="shield"></i>
+                                    <span>Outbound FTP Blocking</span>
+                                </div>
+                            </td>
+
+                            <td>TCP</td>
+                            <td>21</td>
+                            <td>Outbound</td>
+                            <td>Block</td>
+                            <td>
+                                <span id="ftpStatus" class="status-badge checking">
+                                    Checking
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <div class="table-name">
+                                    <i data-lucide="shield"></i>
+                                    <span>Outbound Telnet Blocking</span>
+                                </div>
+                            </td>
+
+                            <td>TCP</td>
+                            <td>23</td>
+                            <td>Outbound</td>
+                            <td>Block</td>
+                            <td>
+                                <span id="telnetStatus" class="status-badge checking">
+                                    Checking
+                                </span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- NETWORK INFORMATION -->
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Network Information</h2>
+                    <p>Details about your current network connection.</p>
+                </div>
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i data-lucide="wifi"></i>
+                    </div>
+                    <div>
+                        <span>Network Interface</span>
+                        <h3 id="networkInterface">--</h3>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i data-lucide="monitor"></i>
+                    </div>
+                    <div>
+                        <span>Local IP Address</span>
+                        <h3 id="localIP">--</h3>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i data-lucide="router"></i>
+                    </div>
+                    <div>
+                        <span>Default Gateway</span>
+                        <h3 id="gatewayIP">--</h3>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i data-lucide="network"></i>
+                    </div>
+                    <div>
+                        <span>Connection Status</span>
+                        <h3 id="connectionStatus">--</h3>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MONITORING COMPONENTS -->
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Security Monitoring</h2>
+                    <p>Status of AntiSniff monitoring components.</p>
+                </div>
+            </div>
+
+            <div class="monitor-grid">
+
+                <div class="monitor-card">
+                    <div class="monitor-icon">
+                        <i data-lucide="network"></i>
+                    </div>
+                    <div class="monitor-details">
+                        <h3>ARP Monitoring</h3>
+                        <p>Monitors ARP network mappings.</p>
+                    </div>
+                    <span id="arpMonitorStatus" class="status-badge checking">
+                        Checking
+                    </span>
+                </div>
+
+                <div class="monitor-card">
+                    <div class="monitor-icon">
+                        <i data-lucide="router"></i>
+                    </div>
+                    <div class="monitor-details">
+                        <h3>Gateway Monitoring</h3>
+                        <p>Monitors gateway MAC changes.</p>
+                    </div>
+                    <span id="gatewayMonitorStatus" class="status-badge checking">
+                        Checking
+                    </span>
+                </div>
+
+                <div class="monitor-card">
+                    <div class="monitor-icon">
+                        <i data-lucide="eye"></i>
+                    </div>
+                    <div class="monitor-details">
+                        <h3>Plaintext Detection</h3>
+                        <p>Detects unencrypted network protocols.</p>
+                    </div>
+                    <span id="plaintextMonitorStatus" class="status-badge checking">
+                        Checking
+                    </span>
+                </div>
+
+                <div class="monitor-card">
+                    <div class="monitor-icon">
+                        <i data-lucide="shield"></i>
+                    </div>
+                    <div class="monitor-details">
+                        <h3>Firewall Monitoring</h3>
+                        <p>Audits firewall security configuration.</p>
+                    </div>
+                    <span id="firewallMonitorStatus" class="status-badge checking">
+                        Checking
+                    </span>
+                </div>
+
+                <div class="monitor-card">
+                    <div class="monitor-icon">
+                        <i data-lucide="scan-search"></i>
+                    </div>
+                    <div class="monitor-details">
+                        <h3>Port Auditing</h3>
+                        <p>Checks exposed network services.</p>
+                    </div>
+                    <span id="portMonitorStatus" class="status-badge checking">
+                        Checking
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT SECURITY EVENTS -->
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Security Events</h2>
+                    <p>Latest events detected by AntiSniff.</p>
+                </div>
+
+                <a href="/alerts" class="view-all">
+                    View All Alerts
+                    <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Severity</th>
+                            <th>Description</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentEventsTable">
+
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Loading recent security events...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>
+                AntiSniff - Automated Network Sniffing Threat Detection
+                and Prevention System
+            </p>
+            <span>Windows 11 Security Platform</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>
